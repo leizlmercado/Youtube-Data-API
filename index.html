@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YouTube Data API </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo">
+            <span>YT</span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">YouTube</div>
+            <div class="brand-subtitle">Search · Thumbnails · Channel Info</div>
+          </div>
+        </div>
+
+        <div class="search-panel">
+          <div class="search-group">
+            <input
+              id="search-input"
+              class="search-input"
+              type="text"
+              placeholder="Search YouTube videos (e.g. JavaScript tutorial)"
+            />
+            <button id="search-button" class="search-button" type="button">
+              <span>Search</span>
+              <span>▶</span>
+            </button>
+          </div>
+
+          <select id="sort-select" class="filter-select">
+            <option value="relevance">Sort: Relevance</option>
+            <option value="viewCount">Sort: Views</option>
+            <option value="date">Sort: Newest</option>
+          </select>
+
+          <div class="quota-badge" id="quota-usage">
+            API quota: <span data-requests="0">0</span> requests this session
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="info-row">
+          <div class="results-summary" id="results-summary">Search for something to get started.</div>
+        </section>
+
+        <section id="loader" class="loader" aria-live="polite">
+          <div class="loader-spinner"></div>
+          <div class="loader-text">Loading videos from YouTube...</div>
+        </section>
+
+        <section id="error" class="error" aria-live="assertive"></section>
+
+        <section id="results" class="results-grid" aria-live="polite"></section>
+
+        <section class="empty-state" id="empty-state">
+          <ul class="empty-list">
+            <li><strong>API Integration:</strong> Uses YouTube Data API v3 with <code>fetch</code> + <code>async/await</code>.</li>
+            <li><strong>Features:</strong> Search bar, filters (sort), cards with thumbnails, channel info, pagination.</li>
+            <li><strong>Logic:</strong> Clean data mapping from JSON → DOM cards, error handling, and quota counter.</li>
+            <li><strong>UI:</strong> Responsive grid, modern styling, dynamic cards and loader.</li>
+          </ul>
+        </section>
+
+        <section class="pagination" id="pagination" hidden>
+          <div class="pagination-buttons">
+            <button id="prev-page" class="page-button" type="button" disabled>
+              ◀ Prev
+            </button>
+            <button id="next-page" class="page-button" type="button" disabled>
+              Next ▶
+            </button>
+          </div>
+          <div class="page-info" id="page-info">Page 1</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
